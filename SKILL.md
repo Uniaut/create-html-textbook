@@ -25,6 +25,14 @@ The bundled helpers add chapter help on lesson pages and a prompt widget when th
 
 The helpers also add a search box below `.sidebar-controls` on every page, so keep that element in the sidebar. Pressing `/` focuses the box. Enter opens `search.html?q=…`, which lists the articles matching any keyword: most distinct keywords first, then the most hits, with up to three highlighted section snippets each. Opening a result passes `?hl=…`. The article then highlights every keyword, opens any collapsed `<details>` around the first match, and jumps to the first occurrence of the first keyword. A floating bar moves between matches (Enter, Shift+Enter) and clears them (Esc). Browsers cannot read other local files from `file://`, so the search reads a prebuilt `assets/search-index.js`. `app.js` finds that file relative to its own URL, so always load `app.js` from `assets/` with a relative path. If you edit the search jump logic, keep `behavior: "instant"` on the initial jump — `style.css` sets `html { scroll-behavior: smooth }`, which would otherwise animate the jump.
 
+### Rich visuals and interactive widgets
+
+Prefer rich HTML-based visuals and hands-on widgets over dense prose or plain ASCII diagrams whenever a visual makes a mechanism, comparison, or workflow easier to grasp:
+
+- **HTML/SVG diagrams & structured components:** Use inline `<svg viewBox="...">` inside `<figure class="figure">` with a `<figcaption>` for architectures, flows, data/memory layouts, timelines, and charts. Style SVGs with the theme's CSS variables (`var(--text)`, `var(--text-muted)`, `var(--bg-alt)`, `var(--border)`, `var(--accent)`, `var(--ok-border)`, `var(--warn-border)`) so both light and dark modes stay readable. Actively use the bundled components where they fit: `.callout` (default, `.warn`, `.ok`, `.danger`), `.card-grid`/`.card`, comparison `<table>`, `.checklist`, and `<details>`.
+- **Zero-dependency interactive widgets:** When stepping through a process or varying parameters builds intuition (e.g., algorithm step-through, state machine toggles, formula/valuation sliders, live comparisons, mini quizzes), embed a lightweight interactive widget in `<div class="widget">` using plain HTML, CSS, and vanilla JS that works offline from `file://`.
+- **Walkthroughs (step-by-step tutorials):** For GUI, tool, or setup steps, include either a real screenshot saved locally in `docs/assets/` (`<figure class="figure"><img src="../assets/..." alt="..."><figcaption>...</figcaption></figure>`) or, when a real screenshot is unavailable or would quickly go stale, an **abstracted screenshot UI mockup** built in pure HTML/CSS/SVG (`.ui-mock` with `.ui-mock-bar`, `.ui-mock-body`, and `.ui-mock-focus` highlighting the exact button, menu, field, or panel the learner should interact with).
+
 ### Narrative transitions
 
 Across the article, use short transitions that tell the learner what to do, why it matters, and what to check next. Before a table or exercise, pose the question it will help answer or tell the learner what to look for. Afterwards, interpret the result and connect it to the next step. Use these transitions where the reasoning changes, and vary the phrasing to fit the subject.
@@ -34,10 +42,11 @@ Across the article, use short transitions that tell the learner what to do, why 
 ### Production process
 
 1. Draft or revise the textbook using the writing rules above and the learner's stated goal.
-2. Review the draft against both criteria:
+2. Review the draft against all three criteria:
    - **Goal coverage:** Does the textbook explain all the concepts and prerequisites the learner needs to reach the goal, given their starting knowledge? Check that exercises and verification cover the skills the learner is expected to demonstrate.
    - **Narrative continuity:** Read the chapters in order. Do the transitions explain what to do, why it matters, and what to check next? Check that tables and exercises follow from the surrounding explanation and lead into the next step.
-3. If either check fails, return to step 1. Add missing explanations or strengthen the transitions, then repeat both checks. Once both pass, run the verification at the end of this skill.
+   - **Visual & interactive clarity:** Are key mechanisms, comparisons, and step-by-step UI actions supported by clear HTML/SVG visuals, interactive widgets, or screenshots / abstracted UI mockups rather than walls of text?
+3. If any check fails, return to step 1. Add missing explanations, strengthen the transitions, or enrich the visuals, then repeat all checks. Once they pass, run the verification at the end of this skill.
 
 ## Add a follow-up subchapter
 
