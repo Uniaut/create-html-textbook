@@ -620,7 +620,8 @@
 
   // Initialize theme
   const saved = localStorage.getItem(themeKey);
-  applyTheme(saved || "light");
+  const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  applyTheme(saved || preferred);
 
   document.addEventListener("click", (e) => {
     const toggleBtn = e.target.closest("[data-theme-toggle]");

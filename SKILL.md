@@ -13,13 +13,17 @@ The link checker and search indexer require Python 3. Reading only needs a brows
 1. Create `docs/index.html` for the curriculum and `docs/lessons/ch0-<slug>.html`, `ch1-<slug>.html`, and so on. Add `docs/architecture/` if a system contract or diagram needs its own page.
 2. Copy [style.css](assets/style.css) and [app.js](assets/app.js) into `docs/assets/`. Load them with relative URLs and a deferred script. Keep reading and navigation usable from `file://` without network dependencies.
 3. Use a sidebar with the same links on every page and mark the current link. Wrap each chapter in `<article class="content">` with an `<h1>` and meaningful `<h2>` headings. Use `[data-theme-toggle]` for the theme control, `[data-menu-toggle]` for mobile navigation, and `.pager` for previous and next links.
-4. Start from what the learner knows. Explain the concept, then give an exercise and a way to check it. For coding, give starter code, `TODO(user)` markers, build commands, and executable tests. For other subjects, use a task suited to the material, such as a valuation calculation or a dialogue, and provide a check or a collapsible sample answer. Leave the exercise for the learner to attempt first.
-5. Use semantic HTML, `.code-block` for code and `.code-block.cmd` for shell commands. Link to official references for further reading.
-6. Add search: copy [search.html](assets/search.html) to `docs/search.html`, replace `TEXTBOOK_TITLE` with the textbook name, and paste the index page's sidebar in place of the `SIDEBAR` comment without the active link. Then generate `docs/assets/search-index.js` with `scripts/build_search_index.py` (see [Verify changes](#verify-changes)). Never write the index by hand.
+4. Follow these writing rules:
+   - **Audience-calibrated:** Omit basics the learner already knows and bridge from their prior background.
+   - **Chapter flow:** Concept → Architecture / Design Rationale → Hands-on Practice → Verification & Completion Checklist.
+   - **Skeleton-first labs:** Never pre-write the core solution code the learner is supposed to practice. For coding, provide interfaces/starter code, `TODO(user)` markers, design questions, build commands, and executable tests (TDD red → green). For other subjects, use a task suited to the material, such as a valuation calculation or a dialogue, and provide a check or a collapsible sample answer.
+   - **Offline-first:** No CDN, external JS/CSS, or MathJax. Use semantic HTML (`<code>`, `<table>`, `<pre class="diagram">`), `.code-block` for code, and `.code-block.cmd` for shell commands.
+   - **Concise & factual:** Cite official documentation URLs for further reading; do not guess unknown facts.
+5. Add search: copy [search.html](assets/search.html) to `docs/search.html`, replace `TEXTBOOK_TITLE` with the textbook name, and paste the index page's sidebar in place of the `SIDEBAR` comment without the active link. Optionally copy [scripts/build_search_index.py](scripts/build_search_index.py) to `docs/_tools/build_search_index.py` so the project can rebuild its index without this skill installed. Then generate `docs/assets/search-index.js` with `build_search_index.py` (see [Verify changes](#verify-changes)). Never write the index by hand.
 
 The bundled helpers add chapter help on lesson pages and a prompt widget when the learner selects text in the article. Chapter help uses the title and section headings. Selection help includes the selection and nearby context. Learners can copy prompts or open ChatGPT, Claude, or Perplexity. Preserve these controls when rebuilding pages.
 
-The helpers also add a search box below `.sidebar-controls` on every page, so keep that element in the sidebar. Pressing `/` focuses the box. Enter opens `search.html?q=…`, which lists the articles matching any keyword: most distinct keywords first, then the most hits, with up to three highlighted section snippets each. Opening a result passes `?hl=…`. The article then highlights every keyword, opens any collapsed `<details>` around the first match, and jumps to the first occurrence of the first keyword. A floating bar moves between matches (Enter, Shift+Enter) and clears them (Esc). Browsers cannot read other local files from `file://`, so the search reads a prebuilt `assets/search-index.js`. app.js finds that file relative to its own URL, so always load app.js from `assets/` with a relative path.
+The helpers also add a search box below `.sidebar-controls` on every page, so keep that element in the sidebar. Pressing `/` focuses the box. Enter opens `search.html?q=…`, which lists the articles matching any keyword: most distinct keywords first, then the most hits, with up to three highlighted section snippets each. Opening a result passes `?hl=…`. The article then highlights every keyword, opens any collapsed `<details>` around the first match, and jumps to the first occurrence of the first keyword. A floating bar moves between matches (Enter, Shift+Enter) and clears them (Esc). Browsers cannot read other local files from `file://`, so the search reads a prebuilt `assets/search-index.js`. `app.js` finds that file relative to its own URL, so always load `app.js` from `assets/` with a relative path. If you edit the search jump logic, keep `behavior: "instant"` on the initial jump — `style.css` sets `html { scroll-behavior: smooth }`, which would otherwise animate the jump.
 
 ### Narrative transitions
 
@@ -39,16 +43,25 @@ Across the article, use short transitions that tell the learner what to do, why 
 
 Answer quick questions directly. If the learner asks for an enduring explanation or a prerequisite lesson, add `docs/lessons/ch<X>-<N>-<slug>.html` using the next unused number under chapter X.
 
-- Explain the specific gap using an example tied to the parent chapter. Summarize any topic covered later and link to the deeper lesson.
-- Add an indented `.nav-sub` entry under the parent on every page, including the index and `search.html`. Update the neighboring previous and next links to include the new page in reading order.
+- Explain the specific gap using an example tied to the parent chapter. Summarize any topic covered later in 1–2 lines and link to the deeper lesson to avoid duplication.
+- Add an indented `<a class="nav-sub" href="...">└ X.N Title</a>` entry under the parent on every page, including `index.html` and `search.html`. Update the neighboring `.pager` previous and next links to include the new page in reading order, then rebuild the search index.
 
 ## Verify changes
 
 From the installed skill directory, run:
 
 ```sh
-python3 scripts/build_search_index.py /path/to/project/docs
+python3 scripts/build_search_index.py /path/to/project/docs   # or: python3 /path/to/project/docs/_tools/build_search_index.py
 python3 scripts/verify_links.py /path/to/project/docs
 ```
 
-Rebuild the index after every content change, or search will return stale results. Check that the page count it prints covers every article, and fix any broken local links. When a browser is available, check the entry page, the sidebar order, the adjacent pager links, and one search query, from the results page through to the highlighted article.
+Rebuild the index after every content change, or search will return stale results. Check that the page count it prints covers every article, and fix any broken local links.
+
+When a browser is available, check the entry page, the sidebar order, the adjacent pager links, and one search query, from the results page through to the highlighted article. When `app.js` or the search code changes, you can also verify rendered DOM with headless Chrome:
+
+```sh
+chrome --headless=new --virtual-time-budget=3000 --dump-dom "file:///path/to/docs/search.html?q=<url-encoded query>"
+chrome --headless=new --virtual-time-budget=3000 --dump-dom "file:///path/to/docs/lessons/<page>.html?hl=<url-encoded query>"
+```
+
+On the search page, `#search-summary` and `.search-result-title` links should match the query. On the article page, there should be `<mark class="search-hit">` elements and exactly one `.current`. Headless `--screenshot` often renders blank for a scrolled page, so do not use screenshots to judge scroll position; instead, load the page in an `<iframe>` of a probe page (with `--allow-file-access-from-files --disable-web-security`) and read `contentWindow.scrollY` and the `.current` mark's `getBoundingClientRect().top`.
