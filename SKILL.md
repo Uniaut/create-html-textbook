@@ -35,7 +35,7 @@ Prefer rich HTML-based visuals and hands-on widgets over dense prose or plain AS
 
 ### Narrative transitions
 
-Across the article, use short transitions that tell the learner what to do, why it matters, and what to check next. Before a table or exercise, pose the question it will help answer or tell the learner what to look for. Afterwards, interpret the result and connect it to the next step. Use these transitions where the reasoning changes, and vary the phrasing to fit the subject.
+Across the article, use short transitions that tell the learner what to do, why it matters, and what to check next. Avoid leading a section with a table and explaining it afterwards: first walk through the concept, comparison, or reasoning in friendly, clear prose so the learner grasps the idea naturally, then use a table to wrap up and summarize the key points (only place a table earlier when raw data itself—such as a financial statement—is the primary evidence being inspected). Before a data table or exercise, pose the question it will help answer or tell the learner what to look for; afterwards, interpret the result and connect it to the next step. Use these transitions where the reasoning changes, and vary the phrasing to fit the subject.
 
 > “먼저 순이익과 영업활동 현금흐름을 비교해 봐요. 외상으로 판 물건은 이익에 반영돼도 대금이 아직 들어오지 않았을 수 있어요. 아래 표에서 두 숫자의 차이를 확인한 뒤, 매출채권이 얼마나 늘었는지 살펴봐요.”
 
@@ -44,9 +44,9 @@ Across the article, use short transitions that tell the learner what to do, why 
 1. Draft or revise the textbook using the writing rules above and the learner's stated goal.
 2. Review the draft against all three criteria:
    - **Goal coverage:** Does the textbook explain all the concepts and prerequisites the learner needs to reach the goal, given their starting knowledge? Check that exercises and verification cover the skills the learner is expected to demonstrate.
-   - **Narrative continuity:** Read the chapters in order. Do the transitions explain what to do, why it matters, and what to check next? Check that tables and exercises follow from the surrounding explanation and lead into the next step.
+   - **Narrative continuity:** Read the chapters in order. Do the transitions explain what to do, why it matters, and what to check next? Check that concepts and comparisons are explained in friendly, sufficient prose *before* any summary table (replace any table-first-then-explain sections with prose-first + wrap-up table), and that tables and exercises connect smoothly to the next step.
    - **Visual & interactive clarity:** Are key mechanisms, comparisons, and step-by-step UI actions supported by clear HTML/SVG visuals, interactive widgets, or screenshots / abstracted UI mockups rather than walls of text?
-3. If any check fails, return to step 1. Add missing explanations, strengthen the transitions, or enrich the visuals, then repeat all checks. Once they pass, run the verification at the end of this skill.
+3. If any check fails, return to step 1. Add missing explanations, rewrite table-first sections into prose-first with wrap-up tables, strengthen the transitions, or enrich the visuals, then repeat all checks. Once they pass, run the verification at the end of this skill.
 
 ## Add a follow-up subchapter
 
